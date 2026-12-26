@@ -108,12 +108,14 @@ final class NotchPanel: NSPanel {
 
     /// The menu bar shows the session and weekly limits, as Claude does, or the weekly limit and the monthly estimate.
     static var showsSession: Bool { UserDefaults.standard.string(forKey: "secondBar") != "month" }
+    /// CPU use is measured and drawn unless turned off. Without it there is no graph, in the dropdown or in the menu bar.
+    static var showsCPU: Bool { UserDefaults.standard.object(forKey: "cpuGraph") == nil || UserDefaults.standard.bool(forKey: "cpuGraph") }
     /// The activity line over the session bar is off unless chosen: it needs a CPU reading every second.
-    static var showsActivity: Bool { showsSession && UserDefaults.standard.bool(forKey: "menuBarActivity") }
+    static var showsActivity: Bool { showsCPU && showsSession && UserDefaults.standard.bool(forKey: "menuBarActivity") }
 
     /// Starts or stops the activity readings: needed while the dropdown is open, or for the menu bar graph.
     func syncActivity() {
-        if state.open || Self.showsActivity { state.activity.start() } else { state.activity.stop() }
+        if state.open || Self.showsActivity { state.activity.start(cpu: Self.showsCPU) } else { state.activity.stop() }
     }
 
     /// How bright a colour looks, 0 (black) to 1 (white).
@@ -256,6 +258,7 @@ final class NotchPanel: NSPanel {
         }
     }
 
+    private var pending: DispatchWorkItem?
     @objc func toggle() { state.open ? close() : open() }
 
     /// Builds the dropdown the first time it is needed: until then the app uses about a third less memory.
@@ -282,7 +285,7 @@ final class NotchPanel: NSPanel {
         panel.setFrame(PanelLayout.frame(screen: screen.frame, menuBar: menuBar(screen), anchorX: anchor), display: true)
         buildPanel()
         panel.makeKeyAndOrderFront(nil)
-        DispatchQueue.main.async { self.state.open = true }
+        next { self.state.open = true }
         manager.refresh(.opened)
         unseen = nil
         spinIcon(); draw()
@@ -300,6 +303,14 @@ final class NotchPanel: NSPanel {
     func close() {
         state.open = false
         if let m = monitor { NSEvent.removeMonitor(m); monitor = nil }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { if !self.state.open { self.panel.orderOut(nil) } }
+        next(after: 0.45) { self.panel.orderOut(nil) }
+    }
+
+    /// The last step of opening or closing. It replaces one still waiting, so hiding the old dropdown can't hide a new one.
+    private func next(after delay: TimeInterval = 0, _ step: @escaping @MainActor () -> Void) {
+        pending?.cancel()
+        let item = DispatchWorkItem { MainActor.assumeIsolated(step) }
+        pending = item
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: item)
     }
 }

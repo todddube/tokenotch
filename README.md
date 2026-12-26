@@ -24,10 +24,10 @@ Two small bars in the menu bar show your current session and weekly Claude usage
 - **Get told in time.** A Mac notification at 75% and 90%.
 - **See what Claude is doing.** A live graph for Claude Code and the Claude app, and how many sessions are working.
 - **Use several accounts.** Switch between them from the dropdown.
-- **Enjoy the seasons.** Clawd dresses up and moves differently through the year.
+- **Enjoy the seasons.** Clawd becomes a different animated character through the year.
 - **Keep it light.** About 15 MB of memory in the menu bar, a native app, and no analytics.
 
-Unofficial project, not affiliated with or endorsed by Anthropic. Screenshots use made-up accounts and activity.
+Made by [ChathurangaBW](https://github.com/ChathurangaBW). Not affiliated with or endorsed by Anthropic. Screenshots use made-up accounts and activity.
 
 <div align="center">
 <table>
@@ -100,15 +100,15 @@ You get a Mac notification when the session or weekly limit reaches 75% and agai
 
 ## Themes
 
-Tokenotch follows the calendar by itself. Every season has its own hat for Clawd, also in the menu bar, its own bars and scenery, and its own way for Clawd to move.
+Tokenotch follows the calendar by itself. Every season has its own character, bars and scenery. Clawd throws a New Year party under fireworks, shoots hearts as Cupid, hops with a chick in his Easter basket, rides a broom on Halloween and carries presents at Christmas. He wears the same costume in the menu bar.
 
 <div align="center">
 <table>
   <tr>
-    <td align="center" colspan="2"><img src="docs/themes.png" width="640" alt="The New Year, Valentine, Easter and Halloween themes, each with its own hat, usage bars and scenery"></td>
+    <td align="center" colspan="2"><img src="docs/themes.png" width="640" alt="The New Year, Valentine, Easter and Halloween themes, each with its own animated character, usage bars and scenery"></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/christmas.png" width="320" alt="The Christmas theme with falling snow, candy-cane bars and Clawd in a Santa hat"></td>
+    <td align="center"><img src="docs/christmas.png" width="320" alt="The Christmas theme with falling snow, candy-cane bars and Clawd as Santa with a sack of presents"></td>
     <td>
 
 | Theme | When |
@@ -133,6 +133,7 @@ The top of the dropdown has a live graph of what is happening right now. Claude 
 
 - The percentages are processor use, not your usage limit. It measures the CPU time of the `claude` command and of the Claude app and its helpers, the same numbers Activity Monitor shows. It reads no conversations or network traffic, and needs no permissions.
 - It only samples, once a second, while the dropdown is open. The rest of the time it only looks for Claude Code sessions, once a minute, which takes well under a millisecond.
+- Don't need it? Turn off **CPU graph** in the gear menu. The graph goes away, in the menu bar too, and Tokenotch stops measuring processor use. The line with your sessions stays.
 
 ### Sessions
 
@@ -143,7 +144,7 @@ Under the graph, a line tells you how many Claude Code sessions are open and how
 </div>
 
 - The numbers come from Claude Code itself: it keeps a small file for each open session in `~/.claude/sessions`, which says whether that session is busy or idle. The searches and helpers Claude Code starts are not counted as sessions.
-- If a session has no such file, Tokenotch goes by the running `claude` process, and calls it working when it uses at least 3% of a core.
+- If a session has no such file, Tokenotch goes by the running `claude` process, and calls it working when it uses at least 3% of a core. With **CPU graph** off, such a session is counted but never shown as working.
 - Today's numbers only include sessions that were running when Tokenotch looked, so a session that starts and ends within a minute can be missed. Treat `peak` as a lower bound.
 - From those files it reads only the process id, the start time and the busy or idle status, never the conversations.
 
@@ -190,7 +191,8 @@ Tokenotch starts with the account Claude Code is signed in to. Click the name in
 | Sync button | Check usage now, at most once a minute |
 | Open button | Open the Claude app, or claude.ai if it isn't installed |
 | Gear > Menu bar shows | **Session and Weekly** (the limits Claude shows) or **Weekly and Monthly** (an estimate) |
-| Gear > Activity line in menu bar | Draw [recent activity](#activity-in-the-menu-bar) over the session bar. Off by default |
+| Gear > CPU graph | Show the [live graph](#activity) and measure processor use for it. On by default |
+| Gear > Activity line in menu bar | Draw [recent activity](#activity-in-the-menu-bar) over the session bar. Off by default, and needs the CPU graph |
 | Gear > Theme | **Automatic** follows the [calendar](#themes), or keep one theme all year |
 | Gear > Limit alerts | [Notifications and the badge](#limit-alerts) at 75% and 90%. On by default |
 | Gear > Live sync with Claude Code | [Update after every Claude Code reply](#live-sync). Off by default |
@@ -232,6 +234,7 @@ Prefer Xcode? Open `Tokenotch.xcodeproj` and run the **Tokenotch** or **Tests** 
   <tr>
     <td align="center"><a href="https://github.com/todddube"><img src="https://github.com/todddube.png?size=128" width="64" alt="Todd Dube"><br><b>Todd Dube</b></a><br>Activity graph, session counter,<br>About window, Xcode project,<br>newest copy takes over,<br>idea for the seasonal themes</td>
     <td align="center"><a href="https://github.com/T0ZSKY"><img src="https://github.com/T0ZSKY.png?size=128" width="64" alt="Tom Limon"><br><b>Tom Limon</b></a><br>Christmas theme</td>
+    <td align="center"><a href="https://github.com/AndreaB321"><img src="https://github.com/AndreaB321.png?size=128" width="64" alt="Andrea Boneschi"><br><b>Andrea Boneschi</b></a><br>Option to turn off the CPU graph,<br>npm installs of Claude Code<br>in the graph</td>
   </tr>
 </table>
 
